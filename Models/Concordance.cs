@@ -18,5 +18,5 @@ public sealed class ConcordanceEntry
         LineNumbers = lineNumbers;
     }
 
-    public override string ToString() => $"{Word}. {Frequency}:{string.Concat(LineNumbers)}";
+    public override string ToString() => $"{Word}. {Frequency}: {string.Join(" ", LineNumbers)}";
 }

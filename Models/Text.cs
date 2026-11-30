@@ -95,8 +95,7 @@ public sealed class Text
         var sb = new StringBuilder();
         foreach (var entry in BuildConcordance())
         {
-            sb.Append(entry.ToString());
-            sb.Append(' ');
+            sb.AppendLine(entry.ToString());
         }
         return sb.ToString().TrimEnd();
     }
