@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using labor3.Models;
 using System.Text;
-using System.Threading.Tasks;
-
 namespace labor3.Parsers;
-using labor3.Models;
-using System.Text;
+
 
 public sealed class CharByCharParser : ITextParser
 {

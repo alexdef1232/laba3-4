@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace labor3.Services;
+﻿namespace labor3.Services;
 public sealed class StopWordProvider
 {
     private readonly HashSet<string> _stopWords = new(StringComparer.OrdinalIgnoreCase);

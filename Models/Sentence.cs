@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿using System.Text;
 namespace labor3.Models;
-using System.Text;
-
 public sealed class Sentence
 {
     private readonly List<Token> _tokens = new();

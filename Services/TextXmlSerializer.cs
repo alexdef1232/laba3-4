@@ -1,13 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace labor3.Services;
-using labor3.Models;
+﻿using labor3.Models;
 using System.Xml.Serialization;
-
+namespace labor3.Services;
 [XmlRoot("Text")]
 public class TextDto
 {

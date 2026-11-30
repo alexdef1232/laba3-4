@@ -1,13 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace labor3.Parsers;
-using labor3.Models;
+﻿using labor3.Models;
 using System.Text.RegularExpressions;
-
+namespace labor3.Parsers;
 public sealed class RegexParser : ITextParser
 {
     private static readonly Regex TokenRegex = new(
