@@ -5,6 +5,8 @@ using System.Text;
 
 Console.OutputEncoding = Encoding.UTF8;
 
+const int targetLength = 5;
+const string OutputFile = "output.xml";
 string inputPath = args.Length > 0 ? args[0] : "input.txt";
 
 if (!File.Exists(inputPath))
@@ -32,31 +34,38 @@ Console.WriteLine();
 analyzer.PrintSentencesByLength();
 Console.WriteLine();
 
-int targetLength = 5;
 analyzer.PrintWordsInQuestions(targetLength);
 Console.WriteLine();
 
-
 analyzer.RemoveWordsStartingWithConsonant(targetLength);
 Console.WriteLine();
-
 
 analyzer.ReplaceWords(targetLength, "*");
 Console.WriteLine();
 
 var stopWords = new StopWordProvider();
-stopWords.LoadFromFiles("stopwords_ru.txt", "stopwords_en.txt");
-analyzer.RemoveStopWords(stopWords.StopWords);
-Console.WriteLine();
+try
+{
+    stopWords.LoadFromFiles("stopwords_ru.txt", "stopwords_en.txt");
+    analyzer.RemoveStopWords(stopWords.StopWords);
+}
+catch (Exception ex)
+{
+    Console.WriteLine("Ошибка: не удалось загрузить стоп-слова: {0}", ex.Message);
+}
+try
+{
+    TextXmlSerializer.Serialize(text, OutputFile);
+    Console.WriteLine("Текст успешно экспортирован в {0}", OutputFile);
 
-TextXmlSerializer.Serialize(text, "output.xml");
-Console.WriteLine("Текст экспортирован в output.xml");
-
-var restored = TextXmlSerializer.Deserialize("output.xml");
-Console.WriteLine();
-Console.WriteLine("Текст после всех операций(из XML)");
-Console.WriteLine(restored);
-
+    var restored = TextXmlSerializer.Deserialize(OutputFile);
+    Console.WriteLine("Текст после всех операций (из XML):");
+    Console.WriteLine(restored);
+}
+catch (Exception ex)
+{
+    Console.WriteLine("Ошибка: проблема при работе с XML: {0}", ex.Message);
+}
 Console.WriteLine("Конкорданс:");
 Console.WriteLine(text.GetConcordanceString());
 Console.WriteLine();
