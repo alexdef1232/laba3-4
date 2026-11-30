@@ -1,0 +1,6 @@
+Кот увидел кота и собаку.
+Собака спала.
+Кот и собака играли в парке.
+The cat saw the dog.
+The dog slept.
+A cat and a dog played.
